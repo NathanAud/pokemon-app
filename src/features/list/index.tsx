@@ -1,18 +1,20 @@
-import React from 'react'
-import { usePokemonList } from '../../hooks/usePokemonList';
+import React from "react";
+import { usePokemonList } from "../../hooks/usePokemonList";
+import { useNavigate } from "react-router";
 
 const ListScreen = () => {
+  const { pokemonList } = usePokemonList();
+  const navigate = useNavigate();
 
-    const {pokemonList} = usePokemonList();
-    
-    
   return (
     <ul>
-        {pokemonList?.map(v => 
-            <li>{v.name}</li>
-        )}
+      {pokemonList?.map((v) => (
+        <li onClick={() => navigate(`/detail/${v.name}`)}>
+            {v.name}
+        </li>
+      ))}
     </ul>
-  )
-}
+  );
+};
 
-export default ListScreen
+export default ListScreen;
