@@ -1,5 +1,4 @@
 import type { NamedAPIResource } from "pokenode-ts";
-import React from "react";
 import PokemonCard from "../pokemonCard";
 
 interface Props {
