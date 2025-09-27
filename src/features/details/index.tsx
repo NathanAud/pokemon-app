@@ -72,6 +72,7 @@ const DetailsScreen = () => {
           </DetailsSection>
         </div>
       </div>
+      <Button text="Catch!"/>
     </div>
   );
 };
