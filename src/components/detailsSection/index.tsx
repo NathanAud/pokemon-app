@@ -1,0 +1,19 @@
+import React from 'react'
+
+interface Props {
+    title: string;
+    children: React.ReactNode
+}
+
+const DetailsSection = ({title, children}: Props) => {
+    
+    
+  return (
+    <div className='flex flex-col gap-2 p-5 rounded-2xl shadow-md'>
+        <h2 className='font-bold'>{title}</h2>
+        {children}
+    </div>
+  )
+}
+
+export default DetailsSection
