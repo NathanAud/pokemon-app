@@ -1,4 +1,3 @@
-import React from "react";
 import { useNavigate, useParams } from "react-router";
 import { usePokemon } from "../../hooks/usePokemon";
 import Badge from "../../components/badge";
@@ -8,10 +7,9 @@ import { Progress } from "../../components/progress";
 import Button from "../../components/button";
 
 const DetailsScreen = () => {
-  const pokemonName = useParams().name ?? "";
-  const { pokemon } = usePokemon(pokemonName);
-  // pokemon.
+  const { pokemon } = usePokemon(useParams().name ?? "");
   const imgUrl = pokemon?.sprites.other?.["official-artwork"].front_default;
+  const navigate = useNavigate();
 
   return (
     <div className="w-full flex flex-col p-10 md:p-20 gap-10">
@@ -72,7 +70,7 @@ const DetailsScreen = () => {
           </DetailsSection>
         </div>
       </div>
-      <Button text="Catch!"/>
+      <Button text="Catch!" onClick={() => navigate(`battle/${pokemon?.name}`)}/>
     </div>
   );
 };
