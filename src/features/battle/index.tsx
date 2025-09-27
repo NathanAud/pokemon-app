@@ -1,9 +1,46 @@
-import React from 'react'
+import React from "react";
+import { useParams } from "react-router";
+import Button from "../../components/button";
 
 const BattleScreen = () => {
-  return (
-    <div>BattleScreen</div>
-  )
-}
+  const pokemonName = useParams().name ?? "";
 
-export default BattleScreen
+  return (
+    <div className="bg-slate-900 flex justify-center rounded-2xl">
+      <div className="flex flex-col h-screen w-full max-w-6xl">
+        <div className="w-full min-h-1/2 relative">
+          <img
+            src="/images/battle-bg.png"
+            alt=""
+            className="w-full min-h-full rounded-t-2xl"
+          />
+          <div className="absolute top-0 left-0 w-full h-full grid grid-cols-2 items-center">
+            <div className="flex justify-center">
+              <div className="border-4 border-amber-300 bg-amber-50 p-4 rounded-2xl">
+                <p>Box here</p>
+              </div>
+            </div>
+            <div className="flex justify-center">
+              <img
+                src="/images/pokemon-sprite.png"
+                alt="Pokemon"
+                className="h-40"
+              />
+            </div>
+          </div>
+        </div>
+        <div className=" bg-gray-400 flex-1 flex p-2 gap-2 flex-wrap rounded-b-2xl">
+          <div className="border-4 border-amber-300 bg-amber-50 flex-1 p-5 rounded-4xl">
+            <p className="text-2xl">What will you do?</p>
+          </div>
+          <div className="flex-1 flex gap-1 text-4xl flex-wrap">
+            <Button text="Fight" className="flex-1 rounded-4xl " />
+            <Button text="Run" className="flex-1 rounded-4xl" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default BattleScreen;
