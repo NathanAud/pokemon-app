@@ -9,8 +9,8 @@ const DetailsSection = ({title, children}: Props) => {
     
     
   return (
-    <div className='flex flex-col gap-2 p-5 rounded-2xl shadow-md flex-1'>
-        <h2 className='font-bold'>{title}</h2>
+    <div className='flex flex-col gap-2 p-5 rounded-2xl shadow-md flex-1 min-w-fit'>
+        <h2 className='font-bold text-xl'>{title}</h2>
         {children}
     </div>
   )
