@@ -70,7 +70,7 @@ const DetailsScreen = () => {
           </DetailsSection>
         </div>
       </div>
-      <Button text="Catch!" onClick={() => navigate(`battle/${pokemon?.name}`)}/>
+      <Button text="Catch!" onClick={() => navigate(`../battle/${pokemon?.name}`)}/>
     </div>
   );
 };
