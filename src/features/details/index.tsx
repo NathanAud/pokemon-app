@@ -1,9 +1,73 @@
-import React from 'react'
+import React from "react";
+import { useNavigate, useParams } from "react-router";
+import { usePokemon } from "../../hooks/usePokemon";
+import Badge from "../../components/badge";
+import { COLORS } from "../../constants";
+import DetailsSection from "../../components/detailsSection";
+import { Progress } from "../../components/progress";
 
 const DetailsScreen = () => {
-  return (
-    <div>DetailsScreen</div>
-  )
-}
+  const pokemonName = useParams().name ?? "";
+  const { pokemon } = usePokemon(pokemonName);
+  // pokemon.
+  const imgUrl = pokemon?.sprites.other?.["official-artwork"].front_default;
 
-export default DetailsScreen
+  return (
+    <div className="flex justify-center gap-10 flex-wrap p-20">
+      <div className="flex flex-col gap-4 justify-center w-fit">
+        <img src={imgUrl!} alt="" className="max-w-96" />
+        <div className="flex gap-2">
+          <h1 className="text-4xl capitalize">{pokemon?.name}</h1>
+          <h1 className="text-2xl text-gray-500">{`#${pokemon?.id}`}</h1>
+        </div>
+        <div className="flex gap-2">
+          {pokemon?.types.map((v) => (
+            <Badge
+              text={v.type.name}
+              colorHex={COLORS.typeColors[v.type.name]}
+            />
+          ))}
+        </div>
+      </div>
+      <div className="flex flex-col flex-2">
+        <div className="flex gap-4 flex-1">
+          <DetailsSection title="Abilities">
+            <div className="flex flex-col">
+              {pokemon?.abilities.map((v) => (
+                <p>{v.ability.name}</p>
+              ))}
+            </div>
+          </DetailsSection>
+          <DetailsSection title="Moves">
+            <div className="flex flex-col">
+              {pokemon?.moves.slice(0, 5).map((v) => (
+                <p>{v.move.name}</p>
+              ))}
+            </div>
+          </DetailsSection>
+          <DetailsSection title="Height">{pokemon?.height}</DetailsSection>
+          <DetailsSection title="Weight">{pokemon?.weight}</DetailsSection>
+        </div>
+        <DetailsSection title="Stats">
+          <table className="border-collapse">
+            <tbody>
+              {pokemon?.stats.map((v) => (
+                <tr key={v.stat.name} className="border-0">
+                  <td className="p-2 capitalize w-fit whitespace-nowrap">
+                    {v.stat.name}
+                  </td>
+                  <td className="p-2">{v.base_stat}</td>
+                  <td className="p-2 w-full">
+                    <Progress value={(v.base_stat / 255) * 100} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </DetailsSection>
+      </div>
+    </div>
+  );
+};
+
+export default DetailsScreen;
