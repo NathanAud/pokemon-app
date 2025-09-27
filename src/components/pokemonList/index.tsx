@@ -8,8 +8,8 @@ interface Props {
 const PokemonList = ({ pokemons }: Props) => {
   return (
     <div
-      className="grid justify-center gap-10"
-      style={{ gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))" }}
+      className="grid place-items-center gap-10"
+      style={{ gridTemplateColumns: "repeat(auto-fill, minmax(200px, 2fr))" }}
     >
       {pokemons.map((v) => (
         <PokemonCard key={v.name} name={v.name} />
