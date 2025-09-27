@@ -9,7 +9,7 @@ const Button = ({ text, className, ...props }: Props) => {
     <button
       {...props}
       className={cn(
-        "flex shadow-lg px-8 py-3 rounded-2xl border-2 justify-center items-center bg-white hover:bg-gray-200 gap-2",
+        "flex shadow-lg px-8 py-3 rounded-2xl border-2 justify-center items-center bg-white hover:bg-gray-200 gap-2 hover:cursor-pointer",
         className
       )}
     >
