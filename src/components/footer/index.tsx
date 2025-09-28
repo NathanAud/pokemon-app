@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 
 const Footer = () => {
   return (
-    <footer className='w-full px-8 py-4 flex gap-4 justify-evenly sticky bottom-0 bg-white'>
+    <footer className='w-full px-8 py-4 flex gap-4 justify-evenly sticky bottom-0 bg-white md:hidden'>
         <div className="flex justify-center flex-1">
           <Link to={'/'} className='flex flex-col items-center px-4'>
               <img src="/images/home.png" alt="" className='w-8' />
