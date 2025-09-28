@@ -4,6 +4,7 @@ import Button from "../../components/button";
 import { usePokemon } from "../../hooks/usePokemon";
 import { Dialog, DialogContent, DialogTitle } from "../../components/dialog";
 import { Input } from "../../components/input";
+import Footer from "../../components/footer";
 
 const BattleScreen = () => {
   const { pokemon } = usePokemon(useParams().name ?? "");
@@ -92,6 +93,7 @@ const BattleScreen = () => {
             />
           </div>
         </div>
+        <Footer/>
       </div>
       <Dialog open={isPokemonFled} onOpenChange={setIsPokemonFled}>
         <DialogContent className="bg-white">
@@ -125,6 +127,7 @@ const BattleScreen = () => {
         </DialogContent>
       </Dialog>
     </div>
+    
   );
 };
 
