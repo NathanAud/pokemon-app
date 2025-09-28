@@ -2,7 +2,7 @@ import { usePokemonList } from "../../hooks/usePokemonList";
 import PokemonList from "../../components/pokemonList";
 import PokemonCard from "../../components/pokemonCard";
 
-const ListScreen = () => {
+const Home = () => {
   const { pokemonList } = usePokemonList();
 
   return (
@@ -17,4 +17,4 @@ const ListScreen = () => {
   );
 };
 
-export default ListScreen;
+export default Home;

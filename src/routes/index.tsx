@@ -1,5 +1,5 @@
 import { createBrowserRouter } from "react-router";
-import ListScreen from "../features/list";
+import Home from "../features/home";
 import DetailsScreen from "../features/details";
 import BattleScreen from "../features/battle";
 import MyPokemonScreen from "../features/mypokemon";
@@ -12,7 +12,7 @@ export const routes = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <ListScreen />,
+        element: <Home />,
       },
       {
         path: "/details/:status/:name",
