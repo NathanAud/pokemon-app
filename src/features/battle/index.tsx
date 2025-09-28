@@ -101,7 +101,7 @@ const BattleScreen = () => {
       </Dialog>
 
       <Dialog open={isPokemonCaught} onOpenChange={setIsPokemonCaught}>
-        <DialogContent className="bg-white">
+        <DialogContent className="bg-white" showCloseButton={false}>
           <DialogTitle>
             Gotcha! <span className="capitalize">{pokemon?.name}</span> was
             caught!
