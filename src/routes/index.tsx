@@ -2,6 +2,7 @@ import { createBrowserRouter } from "react-router";
 import ListScreen from "../features/list";
 import DetailsScreen from "../features/details";
 import BattleScreen from "../features/battle";
+import MyPokemonScreen from "../features/mypokemon";
 
 export const routes = createBrowserRouter([
     {
@@ -15,5 +16,9 @@ export const routes = createBrowserRouter([
     {
         path: "/battle/:name",
         element: <BattleScreen/>
+    },
+    {
+        path: "/mypokemon",
+        element: <MyPokemonScreen/>
     }
 ])
