@@ -1,8 +1,43 @@
-const MyPokemonScreen = () => {
-    console.log(localStorage.getItem("caughtPokemon"))
-  return (
-    <div>MyPokemonScreen</div>
-  )
+import { useEffect, useState } from "react";
+import MyPokemonCard from "../../components/myPokemonCard";
+import PokemonList from "../../components/pokemonList";
+
+interface CaughtPokemon {
+  name: string;
+  nickname: string;
 }
 
-export default MyPokemonScreen
+const MyPokemonScreen = () => {
+  //   const pokemons = JSON.parse(
+  //     localStorage.getItem("caughtPokemon") ?? "[]"
+  //   ) as CaughtPokemon[];
+
+  const [pokemons, setPokemons] = useState<CaughtPokemon[]>(
+    JSON.parse(localStorage.getItem("caughtPokemon") ?? "[]")
+  );
+
+  const deletePokemon = (nickname: string) => {
+    const stored = JSON.parse(
+      localStorage.getItem("caughtPokemon") ?? "[]"
+    ) as CaughtPokemon[];
+    const deleted = stored.filter((v) => v.nickname !== nickname)
+    localStorage.setItem("caughtPokemon", JSON.stringify(deleted));
+    setPokemons(deleted);
+  };
+
+  return (
+    <PokemonList
+      pokemons={pokemons}
+      renderItem={(v) => (
+        <MyPokemonCard
+          key={v.nickname}
+          name={v.name}
+          nickname={v.nickname}
+          onRemove={deletePokemon}
+        />
+      )}
+    />
+  );
+};
+
+export default MyPokemonScreen;
