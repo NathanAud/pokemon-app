@@ -1,14 +1,17 @@
 import { type ReactNode } from "react";
-import { Link, type To } from "react-router";
+import { Link, type LinkProps} from "react-router";
+import { cn } from "../../lib/utils";
 
-interface Props {
-  to: To;
+interface Props extends LinkProps {
   children: ReactNode;
 }
 
-const Card = ({ to, children }: Props) => {
+const Card = ({ to, className, children }: Props) => {
   return (
-    <Link className="flex flex-col shadow-md p-4 rounded-4xl w-50" to={to}>
+    <Link
+      className={cn("flex flex-col shadow-md p-4 rounded-4xl w-50", className)}
+      to={to}
+    >
       {children}
     </Link>
   );
