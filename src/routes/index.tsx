@@ -19,13 +19,13 @@ export const routes = createBrowserRouter([
         element: <DetailsScreen />,
       },
       {
-        path: "/battle/:name",
-        element: <BattleScreen />,
-      },
-      {
         path: "/mypokemon",
         element: <MyPokemonScreen />,
       },
     ],
+  },
+  {
+    path: "/battle/:name",
+    element: <BattleScreen />,
   },
 ]);
