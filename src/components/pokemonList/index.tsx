@@ -10,7 +10,7 @@ interface Props<T> {
 const PokemonList = <T extends {name: string}>({ pokemons, renderItem }: Props<T>) => {
   return (
     <div
-      className="grid place-items-center gap-6"
+      className="grid place-items-center gap-6 flex-1"
       style={{ gridTemplateColumns: "repeat(auto-fill, minmax(15rem, 2fr))" }}
     >
       {pokemons.map((v) => renderItem(v))}
