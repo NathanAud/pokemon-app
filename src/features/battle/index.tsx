@@ -21,9 +21,16 @@ const BattleScreen = () => {
   };
 
   const submitName = () => {
-    const name = inputRef.current?.value;
-    
-  }
+    const nickname = inputRef.current?.value;
+    const name = pokemon?.name;
+    const prevCaught = JSON.parse(
+      localStorage.getItem("caughtPokemon") ?? "[]"
+    );
+    localStorage.setItem(
+      "caughtPokemon",
+      JSON.stringify([...prevCaught, { name, nickname }])
+    );
+  };
 
   return (
     <div className="bg-slate-900 flex justify-center rounded-2xl">
@@ -105,7 +112,14 @@ const BattleScreen = () => {
               <Input ref={inputRef} type="text" id="name" />
             </div>
             <div className="flex justify-center">
-              <Button text="Submit" className="py-1 " />
+              <Button
+                text="Submit"
+                className="py-1"
+                onClick={() => {
+                  submitName();
+                  navigate("/mypokemon");
+                }}
+              />
             </div>
           </div>
         </DialogContent>
