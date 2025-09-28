@@ -9,7 +9,7 @@ interface Props extends LinkProps {
 const Card = ({ to, className, children }: Props) => {
   return (
     <Link
-      className={cn("flex flex-col shadow-md p-4 rounded-4xl w-50", className)}
+      className={cn("flex flex-col shadow-md p-4 rounded-4xl w-60", className)}
       to={to}
     >
       {children}

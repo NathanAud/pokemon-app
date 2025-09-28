@@ -34,7 +34,7 @@ const BattleScreen = () => {
   };
 
   return (
-    <div className="bg-slate-900 flex justify-center rounded-2xl">
+    <div className="bg-slate-900 flex justify-center rounded-2xl font-pokemon">
       <div className="flex flex-col h-screen w-full max-w-6xl">
         <div className="w-full min-h-1/2 relative">
           <img
@@ -43,17 +43,15 @@ const BattleScreen = () => {
             className="w-full min-h-full rounded-t-2xl"
           />
           <div className="absolute top-0 left-0 w-full h-full grid grid-rows-3 items-center gap-10">
-            {/* Top row — message / HP bar */}
             <div className="flex justify-center items-start">
               <div className="border-4 border-amber-300 bg-amber-50 p-2 sm:py-6 sm:px-10 rounded-2xl">
-                <p className="text-sm lg:text-2xl">
+                <p className="text-xs sm:text-lg">
                   Wild <span className="capitalize">{pokemon?.name}</span>{" "}
                   appeared!
                 </p>
               </div>
             </div>
 
-            {/* Middle row — enemy sprite */}
             <div className="grid grid-cols-2">
               <div className="col-start-2 flex justify-center items-center">
                 <img
@@ -64,7 +62,6 @@ const BattleScreen = () => {
               </div>
             </div>
 
-            {/* Bottom row — your Pokémon sprite */}
             <div className="grid grid-cols-2">
               <div className="flex justify-center items-end">
                 <img
@@ -78,9 +75,9 @@ const BattleScreen = () => {
         </div>
         <div className=" bg-gray-400 flex-1 flex p-2 gap-2 flex-wrap rounded-b-2xl z-10">
           <div className="border-4 border-amber-300 bg-amber-50 flex-1 p-5 rounded-4xl">
-            <p className="text-2xl">What will you do?</p>
+            <p className="sm:text-xl">What will you do?</p>
           </div>
-          <div className="flex-1 flex gap-1 text-4xl flex-wrap">
+          <div className="flex-1 flex gap-1 text-2xl sm:text-4xl flex-wrap">
             <Button
               text="Fight"
               className="flex-1 rounded-4xl"
@@ -97,18 +94,18 @@ const BattleScreen = () => {
       </div>
       <Dialog open={isPokemonFled} onOpenChange={setIsPokemonFled}>
         <DialogContent className="bg-white">
-          <DialogTitle>Oh no! The Pokémon broke free!</DialogTitle>
-          <Button text="Go Home" onClick={() => navigate("/")} />
+          <DialogTitle className="font-pokemon font-medium text-sm md:text-base">Oh no! The Pokémon broke free!</DialogTitle>
+          <Button text="Go Home" onClick={() => navigate("/")} className="font-pokemon text-sm md:text-base"/>
         </DialogContent>
       </Dialog>
 
       <Dialog open={isPokemonCaught} onOpenChange={setIsPokemonCaught}>
         <DialogContent className="bg-white" showCloseButton={false}>
-          <DialogTitle>
+          <DialogTitle className="font-pokemon font-medium">
             Gotcha! <span className="capitalize">{pokemon?.name}</span> was
             caught!
           </DialogTitle>
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-4 font-pokemon md:text-sm">
             <div className="flex flex-col gap-1">
               <label htmlFor="name">Give it a name:</label>
               <Input ref={inputRef} type="text" id="name" />

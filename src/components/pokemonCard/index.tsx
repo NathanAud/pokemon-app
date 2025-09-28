@@ -15,7 +15,7 @@ const PokemonCard = ({ name }: Props) => {
       <Card to={`/details/wild/${pokemon?.name}`}>
         {imgUrl && <img src={imgUrl} alt="" />}
         <div className="flex flex-col gap-2">
-          <p className="capitalize text-2xl">{pokemon?.name}</p>
+          <p className="capitalize text-base">{pokemon?.name}</p>
           <div className="flex gap-1">
             {pokemon?.types.map((v) => (
               <Badge text={v.type.name} colorHex={COLORS.typeColors[v.type.name]} />

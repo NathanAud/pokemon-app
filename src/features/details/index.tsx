@@ -18,8 +18,8 @@ const DetailsScreen = () => {
         <div className="flex flex-col gap-4 justify-center w-fit max-w-96">
           <img src={imgUrl!} alt="" className="max-w-full" />
           <div className="flex gap-2">
-            <h1 className="text-4xl capitalize">{pokemon?.name}</h1>
-            <h1 className="text-2xl text-gray-500">{`#${pokemon?.id}`}</h1>
+            <h1 className="text-2xl sm:text-4xl capitalize">{pokemon?.name}</h1>
+            <h1 className="text-xl sm:text-2xl text-gray-500">{`#${pokemon?.id}`}</h1>
           </div>
           <div className="flex gap-2">
             {pokemon?.types.map((v) => (
