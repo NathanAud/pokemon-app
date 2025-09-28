@@ -7,7 +7,8 @@ import { Progress } from "../../components/progress";
 import Button from "../../components/button";
 
 const DetailsScreen = () => {
-  const { pokemon } = usePokemon(useParams().name ?? "");
+  const { status, name } = useParams();
+  const { pokemon } = usePokemon(name ?? "");
   const imgUrl = pokemon?.sprites.other?.["official-artwork"].front_default;
   const navigate = useNavigate();
 
@@ -52,10 +53,7 @@ const DetailsScreen = () => {
             <table className="border-collapse">
               <tbody>
                 {pokemon?.stats.map((v) => (
-                  <tr
-                    key={v.stat.name}
-                    className="flex flex-wrap md:table-row"
-                  >
+                  <tr key={v.stat.name} className="flex flex-wrap md:table-row">
                     <td className="p-2 capitalize w-fit whitespace-nowrap">
                       {v.stat.name}
                     </td>
@@ -70,7 +68,12 @@ const DetailsScreen = () => {
           </DetailsSection>
         </div>
       </div>
-      <Button text="Catch!" onClick={() => navigate(`../battle/${pokemon?.name}`)}/>
+      {status === "wild" && (
+        <Button
+          text="Catch!"
+          onClick={() => navigate(`../battle/${pokemon?.name}`)}
+        />
+      )}
     </div>
   );
 };

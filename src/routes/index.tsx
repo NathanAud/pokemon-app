@@ -10,7 +10,7 @@ export const routes = createBrowserRouter([
         element: <ListScreen/>
     },
     {
-        path: "/details/:name",
+        path: "/details/:status/:name",
         element: <DetailsScreen/>
     },
     {
