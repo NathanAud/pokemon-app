@@ -6,7 +6,7 @@ import Footer from '../footer'
 const Layout = () => {
   return (
     <div className='flex flex-col h-full w-full'>
-        <Header/>
+        <Header className='hidden md:flex'/>
         <div className='flex-1'>
             <Outlet/>
         </div>
