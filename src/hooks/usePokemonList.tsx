@@ -1,6 +1,5 @@
-import { type NamedAPIResource } from "pokenode-ts";
 import { useEffect, useState } from "react";
-import { getPokemonList } from "../services/pokemon";
+import { getPokemonList, type NamedAPIResource } from "../services/pokemon";
 
 export const usePokemonList = (offset: number) => {
   const [pokemonList, setPokemonList] = useState<NamedAPIResource[]>();

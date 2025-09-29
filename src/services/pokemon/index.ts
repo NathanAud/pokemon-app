@@ -1,4 +1,6 @@
-import { getPokemonList } from './api';
-export {
-    getPokemonList
-}
+export { getPokemonList } from './api'
+export type {
+    NamedAPIResourceList,
+    NamedAPIResource,
+    Pokemon
+} from './type'
