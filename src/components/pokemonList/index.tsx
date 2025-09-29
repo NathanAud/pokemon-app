@@ -1,5 +1,3 @@
-import type { NamedAPIResource } from "pokenode-ts";
-import PokemonCard from "../pokemonCard";
 import type { ReactNode } from "react";
 
 interface Props<T> {

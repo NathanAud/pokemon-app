@@ -3,8 +3,6 @@ import PokemonList from "../../components/pokemonList";
 import PokemonCard from "../../components/pokemonCard";
 import { useNavigate } from "react-router";
 import { useQuery } from "../../hooks/useQuery";
-import { useEffect, useState } from "react";
-import type { NamedAPIResource } from "pokenode-ts";
 import Arrow from "../../components/arrow";
 
 const Home = () => {

@@ -1,4 +1,4 @@
-import { type NamedAPIResource, type NamedAPIResourceList } from "pokenode-ts";
+import { type NamedAPIResource } from "pokenode-ts";
 import { useEffect, useState } from "react";
 import { getPokemonList } from "../services/pokemon";
 

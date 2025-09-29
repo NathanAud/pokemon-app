@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import Button from "../../components/button";
 import { usePokemon } from "../../hooks/usePokemon";

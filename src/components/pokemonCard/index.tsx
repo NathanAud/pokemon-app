@@ -1,5 +1,4 @@
 import { usePokemon } from "../../hooks/usePokemon";
-import { Link} from "react-router";
 import Badge from "../badge";
 import { COLORS } from "../../constants";
 import Card from "../card";

@@ -1,5 +1,3 @@
-import React, { type MouseEventHandler } from "react";
-
 interface Props {
   left?: boolean;
   onClick: () => void;

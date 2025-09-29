@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import MyPokemonCard from "../../components/myPokemonCard";
 import PokemonList from "../../components/pokemonList";
 
