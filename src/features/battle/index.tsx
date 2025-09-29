@@ -26,11 +26,16 @@ const BattleScreen = () => {
     const name = pokemon?.name;
     const prevCaught = JSON.parse(
       localStorage.getItem("caughtPokemon") ?? "[]"
-    );
+    ) as { name: string; nickname: string }[];
+    if (prevCaught.some((v) => v.nickname === nickname)) {
+      alert("You've used that name already!");
+      return;
+    }
     localStorage.setItem(
       "caughtPokemon",
       JSON.stringify([...prevCaught, { name, nickname }])
     );
+    navigate("/mypokemon");
   };
 
   return (
@@ -90,12 +95,18 @@ const BattleScreen = () => {
             />
           </div>
         </div>
-        <Footer/>
+        <Footer />
       </div>
       <Dialog open={isPokemonFled} onOpenChange={setIsPokemonFled}>
         <DialogContent className="bg-white">
-          <DialogTitle className="font-pokemon font-medium text-sm md:text-base">Oh no! The Pokémon broke free!</DialogTitle>
-          <Button text="Go Home" onClick={() => navigate("/")} className="font-pokemon text-sm md:text-base"/>
+          <DialogTitle className="font-pokemon font-medium text-sm md:text-base">
+            Oh no! The Pokémon broke free!
+          </DialogTitle>
+          <Button
+            text="Go Home"
+            onClick={() => navigate("/")}
+            className="font-pokemon text-sm md:text-base"
+          />
         </DialogContent>
       </Dialog>
 
@@ -114,17 +125,13 @@ const BattleScreen = () => {
               <Button
                 text="Submit"
                 className="py-1"
-                onClick={() => {
-                  submitName();
-                  navigate("/mypokemon");
-                }}
+                onClick={submitName}
               />
             </div>
           </div>
         </DialogContent>
       </Dialog>
     </div>
-    
   );
 };
 
