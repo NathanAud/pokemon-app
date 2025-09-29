@@ -23,7 +23,7 @@ const MyPokemonCard = ({ name, nickname, onRemove }: Props) => {
       </button>
       <Card to={`/details/tamed/${pokemon?.name}`} className="relative">
         <p className="text-2xl text-center">{nickname}</p>
-        {imgUrl && <img src={imgUrl} alt="" />}
+        <div className="h-[208px]">{imgUrl && <img src={imgUrl} alt={name} />}</div>
         <div className="flex flex-col gap-2">
           <p className="capitalize text-2xl">{pokemon?.name}</p>
           <div className="flex gap-1">

@@ -12,7 +12,7 @@ const PokemonCard = ({ name }: Props) => {
   const imgUrl = pokemon?.sprites.other?.["official-artwork"].front_default;
   return (
       <Card to={`/details/wild/${pokemon?.name}`}>
-        {imgUrl && <img src={imgUrl} alt="" />}
+        <div className="h-[208px]">{imgUrl && <img src={imgUrl} alt={`${name}`} />}</div>
         <div className="flex flex-col gap-2">
           <p className="capitalize text-base">{pokemon?.name}</p>
           <div className="flex gap-1">
