@@ -20,23 +20,31 @@ const MyPokemonScreen = () => {
     const stored = JSON.parse(
       localStorage.getItem("caughtPokemon") ?? "[]"
     ) as CaughtPokemon[];
-    const deleted = stored.filter((v) => v.nickname !== nickname)
+    const deleted = stored.filter((v) => v.nickname !== nickname);
     localStorage.setItem("caughtPokemon", JSON.stringify(deleted));
     setPokemons(deleted);
   };
 
   return (
-    <PokemonList
-      pokemons={pokemons}
-      renderItem={(v) => (
-        <MyPokemonCard
-          key={v.nickname}
-          name={v.name}
-          nickname={v.nickname}
-          onRemove={deletePokemon}
+    <>
+      {pokemons.length === 0 ? (
+        <div className="h-full">
+          <p className="text-center">Go catch some pokemons!</p>
+        </div>
+      ) : (
+        <PokemonList
+          pokemons={pokemons}
+          renderItem={(v) => (
+            <MyPokemonCard
+              key={v.nickname}
+              name={v.name}
+              nickname={v.nickname}
+              onRemove={deletePokemon}
+            />
+          )}
         />
       )}
-    />
+    </>
   );
 };
 
