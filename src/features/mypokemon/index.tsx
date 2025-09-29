@@ -28,9 +28,7 @@ const MyPokemonScreen = () => {
   return (
     <>
       {pokemons.length === 0 ? (
-        <div className="h-full">
           <p className="text-center">Go catch some pokemons!</p>
-        </div>
       ) : (
         <PokemonList
           pokemons={pokemons}
