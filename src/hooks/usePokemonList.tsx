@@ -1,12 +1,14 @@
-import { useEffect, useState } from "react";
-import { getPokemonList, type NamedAPIResource } from "../services/pokemon";
+import { useQuery } from "@tanstack/react-query";
+import { getPokemonList } from "../services/pokemon";
 
 export const usePokemonList = (offset: number) => {
-  const [pokemonList, setPokemonList] = useState<NamedAPIResource[]>();
-  console.log(offset)
-  useEffect(() => {
-    (async () => setPokemonList((await getPokemonList(offset)).results))();
-  }, [offset]);
+  const { data, error, isLoading } = useQuery({
+    queryKey: ["pokemonList", offset],
+    queryFn: () => getPokemonList(offset),
+    staleTime: 1000 * 60 * 5,
+  });
 
-  return { pokemonList };
+  const pokemonList = data?.results;
+
+  return { pokemonList, error, isLoading };
 };

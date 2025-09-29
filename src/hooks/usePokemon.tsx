@@ -1,13 +1,11 @@
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { getPokemonByName } from "../services/pokemon/api";
-import type { Pokemon } from "../services/pokemon";
 
 export const usePokemon = (name: string) => {
-  const [pokemon, setPokemon] = useState<Pokemon>();
+  const { data, error, isLoading } = useQuery({
+    queryKey: ["pokemon", name],
+    queryFn: () => getPokemonByName(name),
+  });
 
-  useEffect(() => {
-    (async () => setPokemon(await getPokemonByName(name)))();
-  }, [name]);
-
-  return { pokemon };
+  return { pokemon: data, error, isLoading };
 };
